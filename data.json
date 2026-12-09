@@ -1,0 +1,378 @@
+[
+ {
+  "id": "d1",
+  "sira": 1,
+  "dosyaNo": "2026/001",
+  "not": "",
+  "kisi": "Engin",
+  "kabahat": "Yoğunluğum varken destek istedi, araya sıkıştırdım. Cancellation token vermemiş, yakaladım.",
+  "ceza": "Americano (Küçük Boy), kendine aldığı 80 derecelik cart curttan",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d2",
+  "sira": 2,
+  "dosyaNo": "2026/002",
+  "not": "",
+  "kisi": "Seher",
+  "kabahat": "Yanlış ID paylaşıp beni saatlerce uğraştırdı.",
+  "ceza": "Pumpkin Spice Latte (Büyük Boy)",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d3",
+  "sira": 3,
+  "dosyaNo": "2026/003",
+  "not": "1 yıl geçti, faiz işletildi",
+  "kisi": "Hilal Elif",
+  "kabahat": "Kampanya konusunda destek vermek zorunda bıraktı, kullanıcı kontrolü yaptırdı (ben simit yerken).",
+  "ceza": "Greenwich'ten pumpkinli bir şey (Orta Boy) ×2 + Cookie",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d4",
+  "sira": 4,
+  "dosyaNo": "2026/004",
+  "not": "",
+  "kisi": "Hatice G.",
+  "kabahat": "Bir kampanya için canlıya acil iş çıkartıldı, Bey ödeme yöntemi seçmedi.",
+  "ceza": "Americano",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d5",
+  "sira": 5,
+  "dosyaNo": "2026/005",
+  "not": "",
+  "kisi": "Ercan K.",
+  "kabahat": "Bir kampanya için canlıya acil iş çıkartıldı.",
+  "ceza": "Americano",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d6",
+  "sira": 6,
+  "dosyaNo": "2026/006",
+  "not": "Flat White ve Ice Latte tahsil edildi, Cookie açık",
+  "kisi": "Sevcan",
+  "kabahat": "Yaptık, olmadı dedi ama olmuştu. Üstüne ek kontroller yaptırıldı, bir de kupon kaosu.",
+  "ceza": "Flat White Orta Boy, Double Chocolate Cookie, Ice Latte",
+  "tur": "ceza",
+  "durum": "kismi"
+ },
+ {
+  "id": "d7",
+  "sira": 7,
+  "dosyaNo": "2026/007",
+  "not": "",
+  "kisi": "Erdem K.",
+  "kabahat": "Acil diye çağırdı, acil değilmiş.",
+  "ceza": "Flat White Orta Boy",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d8",
+  "sira": 8,
+  "dosyaNo": "2026/008",
+  "not": "",
+  "kisi": "Batın S.",
+  "kisiler": [
+   "Batın"
+  ],
+  "kabahat": "Belirtilmemiş. Gönlünden kopmuş.",
+  "ceza": "Caramel Macchiato, ekstra shot, Grande",
+  "tur": "ikram",
+  "durum": "acik"
+ },
+ {
+  "id": "d9",
+  "sira": 9,
+  "dosyaNo": "2026/009",
+  "not": "",
+  "kisi": "Hilal Elif E.",
+  "kisiler": [
+   "Hilal Elif"
+  ],
+  "kabahat": "Refinement'ı uzattı. 16.42'yi geçmez dedi, 16.45'ten sonrasını saymadık bile.",
+  "ceza": "Kahve",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d10",
+  "sira": 10,
+  "dosyaNo": "2026/010",
+  "not": "",
+  "kisi": "Beyhan Hanım",
+  "kabahat": "Karşılıksız iyilik yaptı ve kek ısmarladı.",
+  "ceza": "Türk kahvesi, ofis içinde",
+  "tur": "borcum",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d11",
+  "sira": 11,
+  "dosyaNo": "2026/011",
+  "not": "",
+  "kisi": "Kadir",
+  "kabahat": "Bitirmiş olduğum task'ta data model değişikliği istedi.",
+  "ceza": "Flat White",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d12",
+  "sira": 12,
+  "dosyaNo": "2026/012",
+  "not": "",
+  "kisi": "Kaan",
+  "kabahat": "Samimi ve dürüst davranışlar sergilemedi, destek sırasında 2 shot da içinden geçmiş. Doğru yazdırdığım koda yanlış deyip kodu bozmuş, beraber bakıp düzelttik.",
+  "ceza": "Tequila 3 shot, Gin Tonic ×2",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d13",
+  "sira": 13,
+  "dosyaNo": "2026/013",
+  "not": "",
+  "kisi": "Hilal",
+  "kabahat": "Sorunlu task'ı kendi hatası nedeniyle bana geri gönderdi ve psikolojik bir yük bindirdi.",
+  "ceza": "Kumru (ben + hanıma)",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d14",
+  "sira": 14,
+  "dosyaNo": "2026/014",
+  "not": "",
+  "kisi": "Batın",
+  "kabahat": "Var bir takım bedeller.",
+  "ceza": "Tatlı",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d15",
+  "sira": 15,
+  "dosyaNo": "2026/015",
+  "not": "",
+  "kisi": "Ayhan ve Basri",
+  "kisiler": [
+   "Ayhan",
+   "Basri"
+  ],
+  "kabahat": "Acil task.",
+  "ceza": "Ondo Dürüm Adana Menü",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d16",
+  "sira": 16,
+  "dosyaNo": "2026/016",
+  "not": "",
+  "kisi": "Hatice G.",
+  "kabahat": "Bir süreç için 9 dk destek olundu.",
+  "ceza": "Ofiste Türk kahvesi yeterli",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d17",
+  "sira": 17,
+  "dosyaNo": "2026/017",
+  "not": "",
+  "kisi": "Rana",
+  "kabahat": "Bir süreçle ilgili hatalı destek istendi ve psikolojim yıpratıldı. Üstüne acil optimizasyon ve elle güncelleme.",
+  "ceza": "Flat White + Aras Restoran'da Tandır (ben + hanıma)",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d18",
+  "sira": 18,
+  "dosyaNo": "2026/018",
+  "not": "",
+  "kisi": "Basri",
+  "kabahat": "Bir özellik için destek.",
+  "ceza": "Kahve Orta Boy",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d19",
+  "sira": 19,
+  "dosyaNo": "2026/019",
+  "not": "",
+  "kisi": "Ferhat",
+  "kabahat": "Detaylı bilgi aktarımı ve bireysel talep doğrultusunda kahve sözü, süreç aktarımı. Best practice bozup kendi keyfine göre route değiştirtti.",
+  "ceza": "Aspava (ben + hanıma)",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d20",
+  "sira": 20,
+  "dosyaNo": "2026/020",
+  "not": "",
+  "kisi": "Batın ve Rana",
+  "kisiler": [
+   "Batın",
+   "Rana"
+  ],
+  "kabahat": "Teamchat kanalından bireysel konuşma olabilecek bir konuyu uzattılar.",
+  "ceza": "Ice Latte Orta Boy",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d21",
+  "sira": 21,
+  "dosyaNo": "2026/021",
+  "not": "",
+  "kisi": "Ahmet Eren A.",
+  "kabahat": "Telefonun sessizde olduğunu söylemediği için birçok kez sipariş durumu elle güncellendi.",
+  "ceza": "İskender (ben + hanıma)",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d22",
+  "sira": 22,
+  "dosyaNo": "2026/022",
+  "not": "",
+  "kisi": "Sibo E.",
+  "kabahat": "Keyfi olarak bize kahve ısmarlayacak (ben + Engin).",
+  "ceza": "Ofis içi filtre kahve",
+  "tur": "ikram",
+  "durum": "acik"
+ },
+ {
+  "id": "d23",
+  "sira": 23,
+  "dosyaNo": "2026/023",
+  "not": "Suç kabul edilmedi, iyi hal indirimi yok",
+  "kisi": "Şahin H.",
+  "kabahat": "Hatalı tanımlama doğrultusunda 7 dakikalık vaktim harcandı.",
+  "ceza": "35'lik Beylerbeyi Göbek",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d24",
+  "sira": 24,
+  "dosyaNo": "2026/024",
+  "not": "",
+  "kisi": "Seda H.",
+  "kabahat": "Acil task yaptırdı.",
+  "ceza": "Cheesecake",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d25",
+  "sira": 25,
+  "dosyaNo": "2026/025",
+  "not": "",
+  "kisi": "Gizem",
+  "kabahat": "Haksız eleştiri.",
+  "ceza": "İsveç davetiyesi",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d26",
+  "sira": 26,
+  "dosyaNo": "2026/026",
+  "not": "",
+  "kisi": "Asım T. S.",
+  "kabahat": "Sistem patladı diye aradı ama patlamamış.",
+  "ceza": "Ice Latte Orta Boy",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d27",
+  "sira": 27,
+  "dosyaNo": "2026/027",
+  "not": "",
+  "kisi": "Serhat Y.",
+  "kabahat": "Delikanlılık zekatı.",
+  "ceza": "Tarçınlı Latte",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d28",
+  "sira": 28,
+  "dosyaNo": "2026/028",
+  "not": "Adam çünkü",
+  "kisi": "Zafer",
+  "kabahat": "Tüm ekibe kahve ısmarladı.",
+  "ceza": "Ekibe kahve",
+  "tur": "ikram",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d29",
+  "sira": 29,
+  "dosyaNo": "2026/029",
+  "not": "",
+  "kisi": "Melis Y.",
+  "tur": "beklemede",
+  "durum": "acik"
+ },
+ {
+  "id": "d30",
+  "sira": 30,
+  "dosyaNo": "2026/030",
+  "not": "",
+  "kisi": "Aslı K.",
+  "kabahat": "Geç cevap.",
+  "ceza": "Ice Americano Orta Boy",
+  "tur": "ceza",
+  "durum": "tahsil"
+ },
+ {
+  "id": "d31",
+  "sira": 31,
+  "dosyaNo": "2026/031",
+  "not": "",
+  "kisi": "Batın S.",
+  "kisiler": [
+   "Batın"
+  ],
+  "kabahat": "Bir iş için ortalığı ayağa kaldırmıştı.",
+  "ceza": "Meyhane şeklinde kokoreççi (ben + hanıma)",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d32",
+  "sira": 32,
+  "dosyaNo": "2026/032",
+  "not": "",
+  "kisi": "Kemali Z.",
+  "kabahat": "Detaylı bir raporu 18:15'te istedi.",
+  "ceza": "Ice Americano Orta Boy",
+  "tur": "ceza",
+  "durum": "acik"
+ },
+ {
+  "id": "d33",
+  "sira": 33,
+  "dosyaNo": "2026/033",
+  "not": "",
+  "kisi": "Eda E.",
+  "tur": "beklemede",
+  "durum": "acik"
+ }
+]

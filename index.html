@@ -176,7 +176,17 @@ footer{margin-top:32px;font-family:var(--f-type);font-size:12px;color:var(--mute
     </main>
 
     <aside>
-      <section class="kutu">
+      <section class="kutu" id="giris-kutu">
+        <h2>Müdür Girişi 🔒</h2>
+        <p class="ac" id="giris-ac">Dosya açmak ve tahsilat işlemek yalnızca icra müdürüne açık.</p>
+        <form class="form" id="giris">
+          <label>Şifre<input type="password" id="g-sifre" autocomplete="current-password" required></label>
+          <button type="submit">Giriş yap</button>
+        </form>
+        <div class="satir" id="cikis-satir" hidden><button class="kucuk" id="cikis" type="button">Çıkış yap</button></div>
+        <p class="durum-msg" id="g-msg" aria-live="polite"></p>
+      </section>
+      <section class="kutu" id="yeni-kutu" hidden>
         <h2>Yeni Dosya Aç</h2>
         <p class="ac">Kabahat tespit edildiğinde gecikmeden işleyin.</p>
         <form class="form" id="yeni">
@@ -194,15 +204,12 @@ footer{margin-top:32px;font-family:var(--f-type);font-size:12px;color:var(--mute
           <p class="durum-msg" id="f-msg" aria-live="polite"></p>
         </form>
       </section>
-      <section class="kutu">
+      <section class="kutu" id="arsiv-kutu" hidden>
         <h2>Arşiv</h2>
-        <p class="ac">Değişiklikler bu tarayıcıda saklanır. Yedek almak ya da başka bilgisayara taşımak için dışa aktar.</p>
+        <p class="ac">Kayıtlar repodaki data.json'da, herkes aynı defteri görür. Her değişiklik GitHub'da commit olarak saklanır.</p>
         <div class="satir">
-          <button class="kucuk" id="disa">Dışa aktar (JSON)</button>
-          <button class="kucuk" id="ice">İçe aktar</button>
-          <button class="kucuk" id="sifirla">İlk hâline dön</button>
-          <input type="file" id="dosya-sec" accept="application/json" hidden>
-        </div>
+          <button class="kucuk" id="disa" type="button">Dışa aktar (JSON)</button>
+                  </div>
         <p class="durum-msg" id="a-msg" aria-live="polite"></p>
       </section>
     </aside>
@@ -211,59 +218,75 @@ footer{margin-top:32px;font-family:var(--f-type);font-size:12px;color:var(--mute
 </div>
 
 <script>
-// tur: ceza (bana borçlu) · borcum (ben ısmarlayacağım) · ikram (gönülden) · beklemede (dosya hazırlanıyor)
-// durum: acik · kismi · tahsil
-const ILK_KAYITLAR = [
-  {kisi:"Engin", kabahat:"Yoğunluğum varken destek istedi, araya sıkıştırdım. Cancellation token vermemiş, yakaladım.", ceza:"Americano (Küçük Boy), kendine aldığı 80 derecelik cart curttan", tur:"ceza", durum:"tahsil"},
-  {kisi:"Seher", kabahat:"Yanlış ID paylaşıp beni saatlerce uğraştırdı.", ceza:"Pumpkin Spice Latte (Büyük Boy)", tur:"ceza", durum:"tahsil"},
-  {kisi:"Hilal Elif", kabahat:"Kampanya konusunda destek vermek zorunda bıraktı, kullanıcı kontrolü yaptırdı (ben simit yerken).", ceza:"Greenwich'ten pumpkinli bir şey (Orta Boy) ×2 + Cookie", not:"1 yıl geçti, faiz işletildi", tur:"ceza", durum:"tahsil"},
-  {kisi:"Hatice G.", kabahat:"Bir kampanya için canlıya acil iş çıkartıldı, Bey ödeme yöntemi seçmedi.", ceza:"Americano", tur:"ceza", durum:"tahsil"},
-  {kisi:"Ercan K.", kabahat:"Bir kampanya için canlıya acil iş çıkartıldı.", ceza:"Americano", tur:"ceza", durum:"tahsil"},
-  {kisi:"Sevcan", kabahat:"Yaptık, olmadı dedi ama olmuştu. Üstüne ek kontroller yaptırıldı, bir de kupon kaosu.", ceza:"Flat White Orta Boy, Double Chocolate Cookie, Ice Latte", not:"Flat White ve Ice Latte tahsil edildi, Cookie açık", tur:"ceza", durum:"kismi"},
-  {kisi:"Erdem K.", kabahat:"Acil diye çağırdı, acil değilmiş.", ceza:"Flat White Orta Boy", tur:"ceza", durum:"tahsil"},
-  {kisi:"Batın S.", kisiler:["Batın"], kabahat:"Belirtilmemiş. Gönlünden kopmuş.", ceza:"Caramel Macchiato, ekstra shot, Grande", tur:"ikram", durum:"acik"},
-  {kisi:"Hilal Elif E.", kisiler:["Hilal Elif"], kabahat:"Refinement'ı uzattı. 16.42'yi geçmez dedi, 16.45'ten sonrasını saymadık bile.", ceza:"Kahve", tur:"ceza", durum:"acik"},
-  {kisi:"Beyhan Hanım", kabahat:"Karşılıksız iyilik yaptı ve kek ısmarladı.", ceza:"Türk kahvesi, ofis içinde", tur:"borcum", durum:"tahsil"},
-  {kisi:"Kadir", kabahat:"Bitirmiş olduğum task'ta data model değişikliği istedi.", ceza:"Flat White", tur:"ceza", durum:"acik"},
-  {kisi:"Kaan", kabahat:"Samimi ve dürüst davranışlar sergilemedi, destek sırasında 2 shot da içinden geçmiş. Doğru yazdırdığım koda yanlış deyip kodu bozmuş, beraber bakıp düzelttik.", ceza:"Tequila 3 shot, Gin Tonic ×2", tur:"ceza", durum:"acik"},
-  {kisi:"Hilal", kabahat:"Sorunlu task'ı kendi hatası nedeniyle bana geri gönderdi ve psikolojik bir yük bindirdi.", ceza:"Kumru (ben + hanıma)", tur:"ceza", durum:"acik"},
-  {kisi:"Batın", kabahat:"Var bir takım bedeller.", ceza:"Tatlı", tur:"ceza", durum:"acik"},
-  {kisi:"Ayhan ve Basri", kisiler:["Ayhan","Basri"], kabahat:"Acil task.", ceza:"Ondo Dürüm Adana Menü", tur:"ceza", durum:"acik"},
-  {kisi:"Hatice G.", kabahat:"Bir süreç için 9 dk destek olundu.", ceza:"Ofiste Türk kahvesi yeterli", tur:"ceza", durum:"acik"},
-  {kisi:"Rana", kabahat:"Bir süreçle ilgili hatalı destek istendi ve psikolojim yıpratıldı. Üstüne acil optimizasyon ve elle güncelleme.", ceza:"Flat White + Aras Restoran'da Tandır (ben + hanıma)", tur:"ceza", durum:"acik"},
-  {kisi:"Basri", kabahat:"Bir özellik için destek.", ceza:"Kahve Orta Boy", tur:"ceza", durum:"acik"},
-  {kisi:"Ferhat", kabahat:"Detaylı bilgi aktarımı ve bireysel talep doğrultusunda kahve sözü, süreç aktarımı. Best practice bozup kendi keyfine göre route değiştirtti.", ceza:"Aspava (ben + hanıma)", tur:"ceza", durum:"acik"},
-  {kisi:"Batın ve Rana", kisiler:["Batın","Rana"], kabahat:"Teamchat kanalından bireysel konuşma olabilecek bir konuyu uzattılar.", ceza:"Ice Latte Orta Boy", tur:"ceza", durum:"acik"},
-  {kisi:"Ahmet Eren A.", kabahat:"Telefonun sessizde olduğunu söylemediği için birçok kez sipariş durumu elle güncellendi.", ceza:"İskender (ben + hanıma)", tur:"ceza", durum:"acik"},
-  {kisi:"Sibo E.", kabahat:"Keyfi olarak bize kahve ısmarlayacak (ben + Engin).", ceza:"Ofis içi filtre kahve", tur:"ikram", durum:"acik"},
-  {kisi:"Şahin H.", kabahat:"Hatalı tanımlama doğrultusunda 7 dakikalık vaktim harcandı.", ceza:"35'lik Beylerbeyi Göbek", not:"Suç kabul edilmedi, iyi hal indirimi yok", tur:"ceza", durum:"acik"},
-  {kisi:"Seda H.", kabahat:"Acil task yaptırdı.", ceza:"Cheesecake", tur:"ceza", durum:"tahsil"},
-  {kisi:"Gizem", kabahat:"Haksız eleştiri.", ceza:"İsveç davetiyesi", tur:"ceza", durum:"acik"},
-  {kisi:"Asım T. S.", kabahat:"Sistem patladı diye aradı ama patlamamış.", ceza:"Ice Latte Orta Boy", tur:"ceza", durum:"acik"},
-  {kisi:"Serhat Y.", kabahat:"Delikanlılık zekatı.", ceza:"Tarçınlı Latte", tur:"ceza", durum:"tahsil"},
-  {kisi:"Zafer", kabahat:"Tüm ekibe kahve ısmarladı.", ceza:"Ekibe kahve", not:"Adam çünkü", tur:"ikram", durum:"tahsil"},
-  {kisi:"Melis Y.", tur:"beklemede", durum:"acik"},
-  {kisi:"Aslı K.", kabahat:"Geç cevap.", ceza:"Ice Americano Orta Boy", tur:"ceza", durum:"tahsil"},
-  {kisi:"Batın S.", kisiler:["Batın"], kabahat:"Bir iş için ortalığı ayağa kaldırmıştı.", ceza:"Meyhane şeklinde kokoreççi (ben + hanıma)", tur:"ceza", durum:"acik"},
-  {kisi:"Kemali Z.", kabahat:"Detaylı bir raporu 18:15'te istedi.", ceza:"Ice Americano Orta Boy", tur:"ceza", durum:"acik"},
-  {kisi:"Eda E.", tur:"beklemede", durum:"acik"}
-].map((k,i)=>Object.assign({id:"d"+(i+1), sira:i+1, dosyaNo:"2026/"+String(i+1).padStart(3,"0"), not:""}, k));
+// Kayıtlar repodaki data.json dosyasında. Müdür girişinde şifre, aşağıdaki şifreli GitHub anahtarını çözer;
+// anahtar yalnızca bu repoya yazabilir. Değişiklikler data.json'a commit olarak gider.
+const REPO = "EnesKartal/kahve-icra-dairesi";
+const VERI_YOLU = "data.json";
+const SIFRELI_ANAHTAR = {"salt":"H1d7xHl4CxT41N1STSexSA==","iv":"r9Lo73T35E6Keslx","ct":"aU4sa3bsu280j0MuZ6kuvcuEhC/xG16zup9W4d7vfpW624es6ysy4NywTzU0UvKaXfxhBPuLwPp9t3CxeRrKmpVk8/1mIVuX+eiDlM9A4ikTuv+TtQcIOPhCk3AQzwHjXvszy+5czsZFrkIvpA==","iter":600000};
 
 (function(){
-  const ANAHTAR = "kahve-icra-dairesi-v1";
   const $ = (s)=>document.querySelector(s);
   const DURUM = {acik:"AÇIK", kismi:"KISMİ", tahsil:"TAHSİL EDİLDİ"};
-  let kayitlar, filtre="hepsi", aranan="", sonDamga=null, silOnay=null;
+  let kayitlar = [], yuklendi = false, filtre="hepsi", aranan="", sonDamga=null, silOnay=null;
+  let anahtar = null, sha = null, mesgul = false;
+  const mudur = ()=>!!anahtar;
 
-  function yukle(){
-    try{ const v=JSON.parse(localStorage.getItem(ANAHTAR)); if(Array.isArray(v)) return v; }catch(e){}
-    return JSON.parse(JSON.stringify(ILK_KAYITLAR));
-  }
-  function kaydet(){ try{ localStorage.setItem(ANAHTAR, JSON.stringify(kayitlar)); }catch(e){} }
-  kayitlar = yukle();
-
+  // ---- yardımcılar
   function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function kisileri(k){ return Array.isArray(k.kisiler)&&k.kisiler.length ? k.kisiler : [k.kisi]; }
+  const b64ten = s => Uint8Array.from(atob(s.replace(/\s/g,"")), c=>c.charCodeAt(0));
+  const b64e = bytes => { let s=""; bytes.forEach(b=>s+=String.fromCharCode(b)); return btoa(s); };
+
+  async function anahtarCoz(sifre){
+    const enc = new TextEncoder();
+    const temel = await crypto.subtle.importKey("raw", enc.encode(sifre), "PBKDF2", false, ["deriveKey"]);
+    const k = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64ten(SIFRELI_ANAHTAR.salt), iterations:SIFRELI_ANAHTAR.iter, hash:"SHA-256"},
+      temel, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    const acik = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64ten(SIFRELI_ANAHTAR.iv)}, k, b64ten(SIFRELI_ANAHTAR.ct));
+    return new TextDecoder().decode(acik);
+  }
+
+  function api(yol, secenek={}){
+    return fetch("https://api.github.com/repos/"+REPO+yol, Object.assign({}, secenek, {
+      headers: Object.assign({Authorization:"Bearer "+anahtar, Accept:"application/vnd.github+json"}, secenek.headers||{})
+    }));
+  }
+
+  async function herkeseAcikYukle(){
+    try{
+      const r = await fetch(VERI_YOLU+"?t="+Date.now(), {cache:"no-store"});
+      if(!r.ok) throw 0;
+      const v = await r.json();
+      if(!mudur() && !mesgul){ kayitlar = v; yuklendi = true; render(); }
+    }catch(e){ if(!yuklendi) $("#dosyalar").replaceChildren(bosKutu("Arşive ulaşılamadı","Sayfayı biraz sonra yenile.")); }
+  }
+
+  async function repodanYukle(){
+    const r = await api("/contents/"+VERI_YOLU+"?t="+Date.now());
+    if(r.status===401 || r.status===403) throw new Error("yetki");
+    if(!r.ok) throw new Error("okuma");
+    const j = await r.json();
+    sha = j.sha;
+    kayitlar = JSON.parse(new TextDecoder().decode(b64ten(j.content)));
+    yuklendi = true;
+  }
+
+  // degistir: kayıt listesini alıp yeni listeyi döndürür; çakışmada en güncel veriyle bir kez daha dener
+  async function kaydet(degistir, mesaj){
+    mesgul = true;
+    try{
+      for(let deneme=0; deneme<2; deneme++){
+        const yeni = degistir(kayitlar.map(k=>Object.assign({},k)));
+        const govde = b64e(new TextEncoder().encode(JSON.stringify(yeni,null,1)+"\n"));
+        const r = await api("/contents/"+VERI_YOLU, {method:"PUT", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({message: mesaj, content: govde, sha})});
+        if(r.ok){ sha = (await r.json()).content.sha; kayitlar = yeni; render(); return true; }
+        if(r.status===409 || r.status===422){ await repodanYukle(); continue; }
+        throw new Error("yazma "+r.status);
+      }
+      throw new Error("çakışma");
+    } finally { mesgul = false; }
+  }
 
   function damgaBilgi(k){
     if(k.tur==="borcum") return {cls: k.durum==="tahsil"?"tahsil":"acik", txt: k.durum==="tahsil" ? "ÖDEDİM" : "BORCUM"};
@@ -284,6 +307,10 @@ const ILK_KAYITLAR = [
     return true;
   }
 
+  function bosKutu(baslik, yazi){
+    const b=el("div","bos"); b.append(el("b",null,baslik), document.createTextNode(yazi)); return b;
+  }
+
   function render(){
     const cezalar = kayitlar.filter(k=>k.tur==="ceza");
     const tahsil = cezalar.filter(k=>k.durum==="tahsil").length;
@@ -291,11 +318,10 @@ const ILK_KAYITLAR = [
     const oran = cezalar.length ? Math.round(((tahsil + kismi*0.5)/cezalar.length)*100) : 0;
     $("#s-oran").textContent = cezalar.length ? "%"+oran : "–";
     $("#s-bar").style.width = oran+"%";
-    $("#s-acik").textContent = cezalar.length - tahsil;
-    $("#s-tahsil").textContent = tahsil;
-    $("#s-diger").textContent = kayitlar.filter(k=>k.tur==="borcum").length+" / "+kayitlar.filter(k=>k.tur==="ikram").length;
+    $("#s-acik").textContent = yuklendi ? cezalar.length - tahsil : "–";
+    $("#s-tahsil").textContent = yuklendi ? tahsil : "–";
+    $("#s-diger").textContent = yuklendi ? kayitlar.filter(k=>k.tur==="borcum").length+" / "+kayitlar.filter(k=>k.tur==="ikram").length : "–";
 
-    // liderlik: kişi bazında ödenen / açık
     const kisi = {};
     const al = p => kisi[p] || (kisi[p] = {ad:p, odendi:0, ikram:0, acik:0, odenenler:[], borclar:[]});
     kayitlar.forEach(k=>kisileri(k).forEach(p=>{
@@ -311,7 +337,7 @@ const ILK_KAYITLAR = [
     const fmt = n => String(n).replace(".",",");
     function tabloCiz(id, liste, puanYaz, neYaz, bosYazi, madalyali){
       const ol=$(id); ol.replaceChildren();
-      if(!liste.length){ ol.append(el("li","yok",bosYazi)); return; }
+      if(!liste.length){ ol.append(el("li","yok", yuklendi ? bosYazi : "Yükleniyor…")); return; }
       liste.forEach((s,i)=>{
         const li=el("li", i<3?"ilk3":null);
         li.append(el("span","no", madalyali && i<3 ? madalya[i] : String(i+1)), el("span","ad",s.ad), el("span","puan",puanYaz(s)), el("span","ne",neYaz(s)));
@@ -320,23 +346,21 @@ const ILK_KAYITLAR = [
     }
     const onur = hepsi.filter(s=>s.odendi+s.ikram>0)
       .sort((a,b)=>(b.odendi+b.ikram)-(a.odendi+a.ikram) || a.acik-b.acik || a.ad.localeCompare(b.ad,"tr"));
-    tabloCiz("#onur", onur,
-      s=>fmt(s.odendi+s.ikram)+" ✓",
+    tabloCiz("#onur", onur, s=>fmt(s.odendi+s.ikram)+" ✓",
       s=>s.odenenler.join(" · ") + (s.acik ? "  ·  ama "+s.acik+" açık dosyası var" : ""),
       "Henüz ödeyen yok. Utanç verici.", true);
     const kara = hepsi.filter(s=>s.acik>0)
       .sort((a,b)=>b.acik-a.acik || a.odendi-b.odendi || a.ad.localeCompare(b.ad,"tr"));
-    tabloCiz("#kara", kara,
-      s=>s.acik+" açık",
-      s=>s.borclar.join(" · "),
+    tabloCiz("#kara", kara, s=>s.acik+" açık", s=>s.borclar.join(" · "),
       "Kara liste boş. Herkes borcunu ödedi.", false);
 
     const kap = $("#dosyalar"); kap.replaceChildren();
+    if(!yuklendi){ kap.append(bosKutu("Dosyalar arşivden getiriliyor…","İcra memuru klasörleri karıştırıyor.")); return; }
     const gorunen = kayitlar.filter(eslesir);
     if(!gorunen.length){
-      const b=el("div","bos"); b.append(el("b",null, kayitlar.length ? "Bu filtrede dosya yok" : "Defter boş"),
-        document.createTextNode(kayitlar.length ? "Başka bir filtre seçin ya da aramayı temizleyin." : "Sağdaki formdan ilk dosyayı açın."));
-      kap.append(b); return;
+      kap.append(bosKutu(kayitlar.length ? "Bu filtrede dosya yok" : "Defter boş",
+        kayitlar.length ? "Başka bir filtre seçin ya da aramayı temizleyin." : "İcra müdürü ilk dosyaları açınca burada görünecek."));
+      return;
     }
     gorunen.forEach(k=>{
       const d=el("article","dosya tur-"+(k.tur||"ceza")); if(k.id===sonDamga) d.classList.add("yeni-damga");
@@ -350,25 +374,44 @@ const ILK_KAYITLAR = [
       if(k.not) d.append(el("p","not","Not: "+k.not));
       const dg=damgaBilgi(k); d.append(el("div","damga "+dg.cls,dg.txt));
 
-      const is=el("div","islem");
-      if(k.tur==="ceza"||k.tur==="borcum"){
-        const sira = k.tur==="ceza" ? ["acik","kismi","tahsil"] : ["acik","tahsil"];
-        const sonraki = sira[(sira.indexOf(k.durum||"acik")+1)%sira.length];
-        const etiket = {acik:"Yeniden aç",kismi:"Kısmen tahsil",tahsil: k.tur==="borcum"?"Ödedim":"Tahsil et"}[sonraki];
-        const btn=el("button",null,etiket); btn.type="button";
-        btn.addEventListener("click",()=>{ k.durum=sonraki; sonDamga=k.id; kaydet(); render(); });
-        is.append(btn);
+      if(mudur()){
+        const is=el("div","islem");
+        if(k.tur==="ceza"||k.tur==="borcum"){
+          const sira = k.tur==="ceza" ? ["acik","kismi","tahsil"] : ["acik","tahsil"];
+          const sonraki = sira[(sira.indexOf(k.durum||"acik")+1)%sira.length];
+          const etiket = {acik:"Yeniden aç",kismi:"Kısmen tahsil",tahsil: k.tur==="borcum"?"Ödedim":"Tahsil et"}[sonraki];
+          const btn=el("button",null,etiket); btn.type="button";
+          btn.addEventListener("click",async()=>{
+            btn.disabled=true; btn.textContent="Mühürleniyor…";
+            try{
+              await kaydet(l=>l.map(x=>x.id===k.id?Object.assign(x,{durum:sonraki}):x), k.kisi+": "+(DURUM[sonraki]||sonraki).toLocaleLowerCase("tr"));
+              sonDamga=k.id; render();
+            }catch(e){ btn.disabled=false; btn.textContent="Kaydedilemedi, tekrar dene"; }
+          });
+          is.append(btn);
+        }
+        const sil=el("button","sil", silOnay===k.id ? "Emin misin? Sil" : "Sil"); sil.type="button";
+        sil.addEventListener("click",async()=>{
+          if(silOnay!==k.id){ silOnay=k.id; render(); return; }
+          silOnay=null; sil.disabled=true; sil.textContent="Siliniyor…";
+          try{ await kaydet(l=>l.filter(x=>x.id!==k.id), k.kisi+": dosya silindi"); }
+          catch(e){ sil.disabled=false; sil.textContent="Silinemedi"; }
+        });
+        is.append(sil); d.append(is);
       }
-      const sil=el("button","sil", silOnay===k.id ? "Emin misin? Sil" : "Sil"); sil.type="button";
-      sil.addEventListener("click",()=>{
-        if(silOnay===k.id){ kayitlar=kayitlar.filter(x=>x.id!==k.id); silOnay=null; kaydet(); }
-        else silOnay=k.id;
-        render();
-      });
-      is.append(sil); d.append(is);
       kap.append(d);
     });
     setTimeout(()=>{ sonDamga=null; },600);
+  }
+
+  function mudurGoster(){
+    const m = mudur();
+    $("#giris").hidden = m;
+    $("#cikis-satir").hidden = !m;
+    $("#yeni-kutu").hidden = !m;
+    $("#arsiv-kutu").hidden = !m;
+    $("#giris-ac").textContent = m ? "Hoş geldiniz Müdür Bey. Dosyalar emrinizde." : "Dosya açmak ve tahsilat işlemek yalnızca icra müdürüne açık.";
+    render();
   }
 
   document.querySelectorAll(".filtre").forEach(b=>b.addEventListener("click",()=>{
@@ -376,15 +419,45 @@ const ILK_KAYITLAR = [
   }));
   $("#ara").addEventListener("input",e=>{ aranan=e.target.value.trim().toLocaleLowerCase("tr"); render(); });
 
-  $("#yeni").addEventListener("submit",e=>{
-    e.preventDefault();
-    const n = kayitlar.reduce((m,k)=>Math.max(m,k.sira||0),0)+1;
+  async function girisYap(sifreVeyaAnahtar, hazirAnahtar){
+    anahtar = hazirAnahtar ? sifreVeyaAnahtar : await anahtarCoz(sifreVeyaAnahtar);
+    try{ await repodanYukle(); }
+    catch(e){ anahtar=null; throw e; }
+    try{ sessionStorage.setItem("kahve-icra-oturum", anahtar); }catch(e){}
+    mudurGoster();
+  }
+
+  $("#giris").addEventListener("submit",async e=>{
+    e.preventDefault(); const msg=$("#g-msg"), btn=e.target.querySelector("button");
+    msg.textContent="Kimlik kontrol ediliyor…"; btn.disabled=true;
+    try{ await girisYap($("#g-sifre").value); msg.textContent=""; e.target.reset(); }
+    catch(err){
+      msg.textContent = (err && err.message==="yetki") ? "Şifre doğru ama GitHub anahtarının süresi dolmuş ya da iptal edilmiş."
+        : (err && err.name==="OperationError") ? "Şifre yanlış. Bu girişim kayda geçti." : "GitHub'a ulaşılamadı, tekrar dene.";
+    }
+    btn.disabled=false;
+  });
+  $("#cikis").addEventListener("click",()=>{
+    anahtar=null; sha=null; try{ sessionStorage.removeItem("kahve-icra-oturum"); }catch(e){}
+    $("#g-msg").textContent="Çıkış yapıldı."; mudurGoster(); herkeseAcikYukle();
+  });
+
+  $("#yeni").addEventListener("submit",async e=>{
+    e.preventDefault(); const msg=$("#f-msg"), btn=e.target.querySelector("button");
     const kisi=$("#f-kisi").value.trim();
-    const k={ id:"d"+Date.now(), sira:n, dosyaNo:"2026/"+String(n).padStart(3,"0"), kisi, kisiler:[kisi],
-      kabahat:$("#f-kabahat").value.trim(), ceza:$("#f-ceza").value.trim(), tur:$("#f-tur").value, durum:"acik", not:"" };
-    kayitlar.push(k); sonDamga=k.id; kaydet(); e.target.reset();
-    $("#f-msg").textContent="Dosya "+k.dosyaNo+" açıldı ve mühürlendi.";
-    render();
+    const id="d"+Date.now();
+    btn.disabled=true; msg.textContent="Dosya mühürleniyor…";
+    try{
+      let no="";
+      await kaydet(l=>{
+        const n = l.reduce((m,k)=>Math.max(m,k.sira||0),0)+1; no="2026/"+String(n).padStart(3,"0");
+        l.push({ id, sira:n, dosyaNo:no, kisi, kisiler:[kisi], kabahat:$("#f-kabahat").value.trim(), ceza:$("#f-ceza").value.trim(),
+          tur:$("#f-tur").value, durum:"acik", not:"" });
+        return l;
+      }, kisi+": yeni dosya açıldı");
+      sonDamga=id; render(); e.target.reset(); msg.textContent="Dosya "+no+" açıldı. Herkesin ekranına 1-2 dakikada düşer.";
+    }catch(err){ msg.textContent="Dosya açılamadı, tekrar dene."; }
+    btn.disabled=false;
   });
 
   $("#disa").addEventListener("click",()=>{
@@ -394,22 +467,13 @@ const ILK_KAYITLAR = [
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     $("#a-msg").textContent="Yedek indirildi.";
   });
-  $("#ice").addEventListener("click",()=>$("#dosya-sec").click());
-  $("#dosya-sec").addEventListener("change",async e=>{
-    const f=e.target.files[0]; if(!f) return;
-    try{ const v=JSON.parse(await f.text()); if(!Array.isArray(v)) throw 0; kayitlar=v; kaydet(); render(); $("#a-msg").textContent=v.length+" dosya içe aktarıldı."; }
-    catch(err){ $("#a-msg").textContent="Dosya okunamadı. Dışa aktarılmış bir JSON seçin."; }
-    e.target.value="";
-  });
-  let sifirOnay=false;
-  $("#sifirla").addEventListener("click",e=>{
-    if(!sifirOnay){ sifirOnay=true; e.target.textContent="Emin misin? Tıkla"; $("#a-msg").textContent="Bu tarayıcıdaki tüm değişiklikler silinir."; return; }
-    try{ localStorage.removeItem(ANAHTAR); }catch(err){}
-    kayitlar=JSON.parse(JSON.stringify(ILK_KAYITLAR)); sifirOnay=false; e.target.textContent="İlk hâline dön";
-    $("#a-msg").textContent="Defter ilk hâline döndü."; render();
-  });
 
   render();
+  let kayitliOturum=null; try{ kayitliOturum=sessionStorage.getItem("kahve-icra-oturum"); }catch(e){}
+  if(kayitliOturum){ girisYap(kayitliOturum,true).catch(()=>{ try{ sessionStorage.removeItem("kahve-icra-oturum"); }catch(e){} herkeseAcikYukle(); }); }
+  else herkeseAcikYukle();
+  // ziyaretçiler için dakikada bir yenile
+  setInterval(()=>{ if(!mudur() && document.visibilityState==="visible") herkeseAcikYukle(); }, 60000);
 })();
 </script>
 </body>
