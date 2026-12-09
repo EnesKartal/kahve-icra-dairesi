@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kahve İcra Dairesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&family=Special+Elite&display=swap">
+<style>
+/* Düzen: icra dairesi masası — üstte daire başlığı ve sayaçlar, solda dosya yığını, sağda sabıka sıralaması */
+:root{
+  --bg:#E8EAE4; --panel:#F6F7F3; --folder:#F1E2BC; --folder-edge:#D9C48F;
+  --ink:#2A1F17; --muted:#6E6253; --espresso:#6B3E26;
+  --stamp-red:#B8322A; --stamp-green:#2D7A4B; --stamp-amber:#B7791F; --line:#CFC9B8;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --f-type:"Special Elite","Courier New",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15120E; --panel:#1E1A15; --folder:#2B2419; --folder-edge:#4A3D27;
+  --ink:#EFE4CF; --muted:#A99A82; --espresso:#D9A27A;
+  --stamp-red:#F0695D; --stamp-green:#5CC48A; --stamp-amber:#E8AE4F; --line:#3A3226; color-scheme:dark}}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+
+header.daire{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;border-bottom:3px double var(--ink);padding-bottom:18px}
+.eyebrow{font-family:var(--f-type);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;margin:6px 0 8px;letter-spacing:-.02em}
+h1 span{color:var(--espresso)}
+.sub{color:var(--muted);max-width:60ch;margin:0}
+.muhur{width:112px;height:112px;border:3px solid var(--stamp-red);border-radius:50%;display:grid;place-items:center;text-align:center;
+  font-family:var(--f-type);color:var(--stamp-red);font-size:11px;line-height:1.25;transform:rotate(-12deg);padding:10px;opacity:.85}
+.muhur b{font-size:22px;display:block;font-family:var(--f-display)}
+
+.sayaclar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.sayac{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.sayac .k{font-family:var(--f-type);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.sayac .v{font-family:var(--f-display);font-weight:800;font-size:32px;font-variant-numeric:tabular-nums;line-height:1.1}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--stamp-green);border-radius:3px;transition:width .6s}
+
+.govde{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.araclar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.filtre{font:600 13px var(--f-body);border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.filtre[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+input[type=search],.form input,.form select{font:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:6px;padding:7px 10px;min-width:0}
+input[type=search]{flex:1 1 180px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--espresso);outline-offset:2px}
+
+.dosyalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px 16px}
+.dosya{position:relative;background:var(--folder);border:1px solid var(--folder-edge);border-radius:2px 10px 6px 6px;padding:16px 16px 14px;min-width:0;
+  display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.dosya::before{content:"";position:absolute;top:-11px;left:14px;width:96px;height:12px;background:var(--folder);border:1px solid var(--folder-edge);border-bottom:none;border-radius:6px 6px 0 0}
+.dosya:hover{transform:translateY(-2px) rotate(-.3deg)}
+.dno{font-family:var(--f-type);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.kisi{font-family:var(--f-display);font-weight:800;font-size:21px;line-height:1.15;margin:0;padding-right:110px;overflow-wrap:anywhere}
+.etiket{font-family:var(--f-type);font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+.metin{margin:0;overflow-wrap:anywhere}
+.ceza{font-weight:600;color:var(--espresso);margin:0;overflow-wrap:anywhere}
+.not{font-family:var(--f-type);font-size:13px;color:var(--stamp-amber);margin:0}
+.damga{position:absolute;right:12px;top:30px;font-family:var(--f-type);font-size:14px;letter-spacing:.06em;border:2.5px solid currentColor;border-radius:4px;
+  padding:3px 9px;transform:rotate(-9deg);opacity:.85;pointer-events:none;background:color-mix(in srgb,var(--folder) 70%,transparent)}
+.damga.tahsil{color:var(--stamp-green)}
+.damga.kismi{color:var(--stamp-amber)}
+.damga.acik{color:var(--stamp-red)}
+.damga.ikram{color:var(--espresso)}
+.dosya.tur-borcum{background:var(--panel);border-style:dashed}
+.dosya.tur-borcum::before{background:var(--panel)}
+.dosya.tur-beklemede{opacity:.65}
+.islem{margin-top:auto;padding-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.islem button{font:600 12px var(--f-body);background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:5px;padding:5px 10px;cursor:pointer}
+.islem button:hover{background:var(--ink);color:var(--folder)}
+.islem button.sil{border-color:transparent;color:var(--muted);margin-left:auto}
+.islem button.sil:hover{background:transparent;color:var(--stamp-red)}
+.dosya.yeni-damga .damga{animation:bas .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bas{from{transform:rotate(-9deg) scale(2.2);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:.85}}
+
+aside{display:flex;flex-direction:column;gap:16px;position:sticky;top:12px}
+.kutu{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.kutu h2{font-family:var(--f-display);font-size:18px;margin:0 0 4px}
+.kutu p.ac{color:var(--muted);font-size:13px;margin:0 0 12px}
+ol.sabika{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ol.sabika li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+.sira{font-family:var(--f-type);color:var(--muted);font-variant-numeric:tabular-nums}
+ol.sabika li:first-child .sira{color:var(--stamp-red)}
+.isim{font-weight:600;overflow-wrap:anywhere}
+.adet{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums}
+.minibar{grid-column:2/4;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.minibar i{display:block;height:100%;background:var(--stamp-red)}
+
+.lider{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 32px}
+.tablo{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+.tablo-bas{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tablo-bas h2{font-family:var(--f-display);font-weight:800;font-size:22px;margin:0;line-height:1.1}
+.tablo-bas p{margin:0;font-size:13px;color:var(--muted)}
+.rozet{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:20px;color:var(--panel)}
+.onur .rozet{background:var(--stamp-green)}
+.kara .rozet{background:var(--stamp-red)}
+.tablo ol{list-style:none;margin:0;padding:6px 0;max-height:430px;overflow-y:auto}
+.tablo li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 16px}
+.tablo li+li{border-top:1px dashed var(--line)}
+.tablo .no{font-family:var(--f-type);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.tablo li.ilk3 .no{font-size:20px}
+.tablo .ad{font-weight:600;overflow-wrap:anywhere}
+.tablo .ne{grid-column:2/3;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.tablo .puan{grid-row:1/3;grid-column:3;font-family:var(--f-display);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;
+  padding:3px 10px;border-radius:999px;white-space:nowrap}
+.onur .puan{color:var(--stamp-green);border:1.5px solid var(--stamp-green)}
+.kara .puan{color:var(--stamp-red);border:1.5px solid var(--stamp-red)}
+.kara li:first-child{background:color-mix(in srgb,var(--stamp-red) 9%,transparent)}
+.kara li:first-child .ad::after{content:" · BAŞ ŞÜPHELİ";font-family:var(--f-type);font-size:11px;color:var(--stamp-red);letter-spacing:.06em}
+.onur li:first-child{background:color-mix(in srgb,var(--stamp-green) 9%,transparent)}
+.tablo .yok{display:block;padding:16px;color:var(--muted);text-align:center}
+@media (max-width:700px){.lider{grid-template-columns:minmax(0,1fr)}}
+
+.form{display:grid;gap:8px}
+.form label{font-size:12px;font-weight:600;color:var(--muted);display:grid;gap:4px}
+.form button,.kucuk{font:600 14px var(--f-body);background:var(--espresso);color:var(--bg);border:none;border-radius:6px;padding:9px;cursor:pointer}
+.kucuk{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:13px;padding:7px 10px}
+.satir{display:flex;gap:8px;flex-wrap:wrap}
+.durum-msg{font-size:13px;color:var(--muted);min-height:1.2em;margin:0}
+.bos{grid-column:1/-1;text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:8px;color:var(--muted)}
+.bos b{display:block;font-family:var(--f-display);font-size:20px;color:var(--ink)}
+footer{margin-top:32px;font-family:var(--f-type);font-size:12px;color:var(--muted);text-align:center}
+
+@media (max-width:860px){.govde{grid-template-columns:minmax(0,1fr)}aside{position:static}.sayaclar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){header.daire{grid-template-columns:1fr}.muhur{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="daire">
+    <div>
+      <div class="eyebrow">T.C. ÖĞLE ARASI · ESAS DEFTERİ</div>
+      <h1>Kahve <span>İcra</span> Dairesi</h1>
+      <p class="sub">Destek isteyip kahvesini ödemeyenlerin, acil deyip acil olmayanların ve refinement'ı uzatanların resmi sicili. Her dosya bir kabahat, her kabahatin bir bedeli var.</p>
+    </div>
+    <div class="muhur" aria-hidden="true"><div><b>☕</b>İCRA<br>MÜDÜRLÜĞÜ<br>2026</div></div>
+  </header>
+
+  <section class="sayaclar" aria-label="Özet">
+    <div class="sayac"><div class="k">TAHSİLAT ORANI</div><div class="v" id="s-oran">–</div><div class="bar"><i id="s-bar" style="width:0"></i></div></div>
+    <div class="sayac"><div class="k">AÇIK DOSYA</div><div class="v" id="s-acik">–</div></div>
+    <div class="sayac"><div class="k">TAHSİL EDİLDİ</div><div class="v" id="s-tahsil">–</div></div>
+    <div class="sayac"><div class="k">BORCUM / İKRAM</div><div class="v" id="s-diger">–</div></div>
+  </section>
+
+  <section class="lider" aria-label="Liderlik tablosu">
+    <div class="tablo onur">
+      <div class="tablo-bas"><span class="rozet">✓</span><div><h2>Onur Listesi</h2><p>Borcunu ödeyenler ve gönülden ısmarlayanlar</p></div></div>
+      <ol id="onur"></ol>
+    </div>
+    <div class="tablo kara">
+      <div class="tablo-bas"><span class="rozet">!</span><div><h2>Kara Liste</h2><p>Hâlâ ödemeyenler, en çok açık dosyası olan en üstte</p></div></div>
+      <ol id="kara"></ol>
+    </div>
+  </section>
+
+  <div class="govde">
+    <main>
+      <div class="araclar" role="toolbar" aria-label="Filtre">
+        <button class="filtre" data-f="hepsi" aria-pressed="true">Tümü</button>
+        <button class="filtre" data-f="acik" aria-pressed="false">Açık</button>
+        <button class="filtre" data-f="tahsil" aria-pressed="false">Tahsil edildi</button>
+        <button class="filtre" data-f="borcum" aria-pressed="false">Borcum</button>
+        <button class="filtre" data-f="ikram" aria-pressed="false">İkram</button>
+        <input type="search" id="ara" placeholder="İsim, kabahat ya da ceza ara…" aria-label="Ara">
+      </div>
+      <div class="dosyalar" id="dosyalar"></div>
+    </main>
+
+    <aside>
+      <section class="kutu">
+        <h2>Yeni Dosya Aç</h2>
+        <p class="ac">Kabahat tespit edildiğinde gecikmeden işleyin.</p>
+        <form class="form" id="yeni">
+          <label>Şahıs<input id="f-kisi" required maxlength="60" placeholder="Ör. Batın"></label>
+          <label>Kabahat<input id="f-kabahat" required maxlength="240" placeholder="Ne yaptı?"></label>
+          <label>Ceza<input id="f-ceza" required maxlength="120" placeholder="Ör. Flat White Orta Boy"></label>
+          <label>Tür
+            <select id="f-tur">
+              <option value="ceza">Ceza (bana borçlu)</option>
+              <option value="borcum">Borcum (ben ısmarlayacağım)</option>
+              <option value="ikram">İkram (gönülden)</option>
+            </select>
+          </label>
+          <button type="submit">Dosyayı aç ve mühürle</button>
+          <p class="durum-msg" id="f-msg" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="kutu">
+        <h2>Arşiv</h2>
+        <p class="ac">Değişiklikler bu tarayıcıda saklanır. Yedek almak ya da başka bilgisayara taşımak için dışa aktar.</p>
+        <div class="satir">
+          <button class="kucuk" id="disa">Dışa aktar (JSON)</button>
+          <button class="kucuk" id="ice">İçe aktar</button>
+          <button class="kucuk" id="sifirla">İlk hâline dön</button>
+          <input type="file" id="dosya-sec" accept="application/json" hidden>
+        </div>
+        <p class="durum-msg" id="a-msg" aria-live="polite"></p>
+      </section>
+    </aside>
+  </div>
+  <footer>Bu defterdeki tüm hükümler kesindir. İtiraz mercii: kahve makinesi.</footer>
+</div>
+
+<script>
+// tur: ceza (bana borçlu) · borcum (ben ısmarlayacağım) · ikram (gönülden) · beklemede (dosya hazırlanıyor)
+// durum: acik · kismi · tahsil
+const ILK_KAYITLAR = [
+  {kisi:"Engin", kabahat:"Yoğunluğum varken destek istedi, araya sıkıştırdım. Cancellation token vermemiş, yakaladım.", ceza:"Americano (Küçük Boy), kendine aldığı 80 derecelik cart curttan", tur:"ceza", durum:"tahsil"},
+  {kisi:"Seher", kabahat:"Yanlış ID paylaşıp beni saatlerce uğraştırdı.", ceza:"Pumpkin Spice Latte (Büyük Boy)", tur:"ceza", durum:"tahsil"},
+  {kisi:"Hilal Elif", kabahat:"Kampanya konusunda destek vermek zorunda bıraktı, kullanıcı kontrolü yaptırdı (ben simit yerken).", ceza:"Greenwich'ten pumpkinli bir şey (Orta Boy) ×2 + Cookie", not:"1 yıl geçti, faiz işletildi", tur:"ceza", durum:"tahsil"},
+  {kisi:"Hatice G.", kabahat:"Bir kampanya için canlıya acil iş çıkartıldı, Bey ödeme yöntemi seçmedi.", ceza:"Americano", tur:"ceza", durum:"tahsil"},
+  {kisi:"Ercan K.", kabahat:"Bir kampanya için canlıya acil iş çıkartıldı.", ceza:"Americano", tur:"ceza", durum:"tahsil"},
+  {kisi:"Sevcan", kabahat:"Yaptık, olmadı dedi ama olmuştu. Üstüne ek kontroller yaptırıldı, bir de kupon kaosu.", ceza:"Flat White Orta Boy, Double Chocolate Cookie, Ice Latte", not:"Flat White ve Ice Latte tahsil edildi, Cookie açık", tur:"ceza", durum:"kismi"},
+  {kisi:"Erdem K.", kabahat:"Acil diye çağırdı, acil değilmiş.", ceza:"Flat White Orta Boy", tur:"ceza", durum:"tahsil"},
+  {kisi:"Batın S.", kisiler:["Batın"], kabahat:"Belirtilmemiş. Gönlünden kopmuş.", ceza:"Caramel Macchiato, ekstra shot, Grande", tur:"ikram", durum:"acik"},
+  {kisi:"Hilal Elif E.", kisiler:["Hilal Elif"], kabahat:"Refinement'ı uzattı. 16.42'yi geçmez dedi, 16.45'ten sonrasını saymadık bile.", ceza:"Kahve", tur:"ceza", durum:"acik"},
+  {kisi:"Beyhan Hanım", kabahat:"Karşılıksız iyilik yaptı ve kek ısmarladı.", ceza:"Türk kahvesi, ofis içinde", tur:"borcum", durum:"acik"},
+  {kisi:"Kadir", kabahat:"Bitirmiş olduğum task'ta data model değişikliği istedi.", ceza:"Flat White", tur:"ceza", durum:"acik"},
+  {kisi:"Kaan", kabahat:"Samimi ve dürüst davranışlar sergilemedi, destek sırasında 2 shot da içinden geçmiş. Doğru yazdırdığım koda yanlış deyip kodu bozmuş, beraber bakıp düzelttik.", ceza:"Tequila 3 shot, Gin Tonic ×2", tur:"ceza", durum:"acik"},
+  {kisi:"Hilal", kabahat:"Sorunlu task'ı kendi hatası nedeniyle bana geri gönderdi ve psikolojik bir yük bindirdi.", ceza:"Kumru (ben + hanıma)", tur:"ceza", durum:"acik"},
+  {kisi:"Batın", kabahat:"Var bir takım bedeller.", ceza:"Tatlı", tur:"ceza", durum:"acik"},
+  {kisi:"Ayhan ve Basri", kisiler:["Ayhan","Basri"], kabahat:"Acil task.", ceza:"Ondo Dürüm Adana Menü", tur:"ceza", durum:"acik"},
+  {kisi:"Hatice G.", kabahat:"Bir süreç için 9 dk destek olundu.", ceza:"Ofiste Türk kahvesi yeterli", tur:"ceza", durum:"acik"},
+  {kisi:"Rana", kabahat:"Bir süreçle ilgili hatalı destek istendi ve psikolojim yıpratıldı. Üstüne acil optimizasyon ve elle güncelleme.", ceza:"Flat White + Aras Restoran'da Tandır (ben + hanıma)", tur:"ceza", durum:"acik"},
+  {kisi:"Basri", kabahat:"Bir özellik için destek.", ceza:"Kahve Orta Boy", tur:"ceza", durum:"acik"},
+  {kisi:"Ferhat", kabahat:"Detaylı bilgi aktarımı ve bireysel talep doğrultusunda kahve sözü, süreç aktarımı. Best practice bozup kendi keyfine göre route değiştirtti.", ceza:"Aspava (ben + hanıma)", tur:"ceza", durum:"acik"},
+  {kisi:"Batın ve Rana", kisiler:["Batın","Rana"], kabahat:"Teamchat kanalından bireysel konuşma olabilecek bir konuyu uzattılar.", ceza:"Ice Latte Orta Boy", tur:"ceza", durum:"acik"},
+  {kisi:"Ahmet Eren A.", kabahat:"Telefonun sessizde olduğunu söylemediği için birçok kez sipariş durumu elle güncellendi.", ceza:"İskender (ben + hanıma)", tur:"ceza", durum:"acik"},
+  {kisi:"Sibo E.", kabahat:"Keyfi olarak bize kahve ısmarlayacak (ben + Engin).", ceza:"Ofis içi filtre kahve", tur:"ikram", durum:"acik"},
+  {kisi:"Şahin H.", kabahat:"Hatalı tanımlama doğrultusunda 7 dakikalık vaktim harcandı.", ceza:"35'lik Beylerbeyi Göbek", not:"Suç kabul edilmedi, iyi hal indirimi yok", tur:"ceza", durum:"acik"},
+  {kisi:"Seda H.", kabahat:"Acil task yaptırdı.", ceza:"Cheesecake", tur:"ceza", durum:"tahsil"},
+  {kisi:"Gizem", kabahat:"Haksız eleştiri.", ceza:"İsveç davetiyesi", tur:"ceza", durum:"acik"},
+  {kisi:"Asım T. S.", kabahat:"Sistem patladı diye aradı ama patlamamış.", ceza:"Ice Latte Orta Boy", tur:"ceza", durum:"acik"},
+  {kisi:"Serhat Y.", kabahat:"Delikanlılık zekatı.", ceza:"Tarçınlı Latte", tur:"ceza", durum:"tahsil"},
+  {kisi:"Zafer", kabahat:"Tüm ekibe kahve ısmarladı.", ceza:"Ekibe kahve", not:"Adam çünkü", tur:"ikram", durum:"tahsil"},
+  {kisi:"Melis Y.", tur:"beklemede", durum:"acik"},
+  {kisi:"Aslı K.", kabahat:"Geç cevap.", ceza:"Ice Americano Orta Boy", tur:"ceza", durum:"tahsil"},
+  {kisi:"Batın S.", kisiler:["Batın"], kabahat:"Bir iş için ortalığı ayağa kaldırmıştı.", ceza:"Meyhane şeklinde kokoreççi (ben + hanıma)", tur:"ceza", durum:"acik"},
+  {kisi:"Kemali Z.", kabahat:"Detaylı bir raporu 18:15'te istedi.", ceza:"Ice Americano Orta Boy", tur:"ceza", durum:"acik"},
+  {kisi:"Eda E.", tur:"beklemede", durum:"acik"}
+].map((k,i)=>Object.assign({id:"d"+(i+1), sira:i+1, dosyaNo:"2026/"+String(i+1).padStart(3,"0"), not:""}, k));
+
+(function(){
+  const ANAHTAR = "kahve-icra-dairesi-v1";
+  const $ = (s)=>document.querySelector(s);
+  const DURUM = {acik:"AÇIK", kismi:"KISMİ", tahsil:"TAHSİL EDİLDİ"};
+  let kayitlar, filtre="hepsi", aranan="", sonDamga=null, silOnay=null;
+
+  function yukle(){
+    try{ const v=JSON.parse(localStorage.getItem(ANAHTAR)); if(Array.isArray(v)) return v; }catch(e){}
+    return JSON.parse(JSON.stringify(ILK_KAYITLAR));
+  }
+  function kaydet(){ try{ localStorage.setItem(ANAHTAR, JSON.stringify(kayitlar)); }catch(e){} }
+  kayitlar = yukle();
+
+  function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function kisileri(k){ return Array.isArray(k.kisiler)&&k.kisiler.length ? k.kisiler : [k.kisi]; }
+
+  function damgaBilgi(k){
+    if(k.tur==="borcum") return {cls: k.durum==="tahsil"?"tahsil":"acik", txt: k.durum==="tahsil" ? "ÖDEDİM" : "BORCUM"};
+    if(k.tur==="ikram") return {cls:"ikram", txt:"İKRAM"};
+    if(k.tur==="beklemede") return {cls:"kismi", txt:"HAZIRLANIYOR"};
+    return {cls:k.durum||"acik", txt:DURUM[k.durum]||"AÇIK"};
+  }
+
+  function eslesir(k){
+    if(filtre==="acik" && !(k.tur==="ceza" && k.durum!=="tahsil")) return false;
+    if(filtre==="tahsil" && k.durum!=="tahsil") return false;
+    if(filtre==="borcum" && k.tur!=="borcum") return false;
+    if(filtre==="ikram" && k.tur!=="ikram") return false;
+    if(aranan){
+      const h=[k.kisi,k.kabahat,k.ceza,k.not].join(" ").toLocaleLowerCase("tr");
+      if(!h.includes(aranan)) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    const cezalar = kayitlar.filter(k=>k.tur==="ceza");
+    const tahsil = cezalar.filter(k=>k.durum==="tahsil").length;
+    const kismi = cezalar.filter(k=>k.durum==="kismi").length;
+    const oran = cezalar.length ? Math.round(((tahsil + kismi*0.5)/cezalar.length)*100) : 0;
+    $("#s-oran").textContent = cezalar.length ? "%"+oran : "–";
+    $("#s-bar").style.width = oran+"%";
+    $("#s-acik").textContent = cezalar.length - tahsil;
+    $("#s-tahsil").textContent = tahsil;
+    $("#s-diger").textContent = kayitlar.filter(k=>k.tur==="borcum").length+" / "+kayitlar.filter(k=>k.tur==="ikram").length;
+
+    // liderlik: kişi bazında ödenen / açık
+    const kisi = {};
+    const al = p => kisi[p] || (kisi[p] = {ad:p, odendi:0, ikram:0, acik:0, odenenler:[], borclar:[]});
+    kayitlar.forEach(k=>kisileri(k).forEach(p=>{
+      const s=al(p);
+      if(k.tur==="ceza"){
+        if(k.durum==="tahsil"){ s.odendi++; s.odenenler.push(k.ceza); }
+        else{ s.acik++; s.borclar.push(k.durum==="kismi" ? k.ceza+" (kısmen ödendi)" : k.ceza); }
+        if(k.durum==="kismi") s.odendi+=0.5;
+      } else if(k.tur==="ikram"){ s.ikram++; s.odenenler.push(k.ceza+" (ikram)"); }
+    }));
+    const hepsi = Object.values(kisi);
+    const madalya = ["🥇","🥈","🥉"];
+    const fmt = n => String(n).replace(".",",");
+    function tabloCiz(id, liste, puanYaz, neYaz, bosYazi, madalyali){
+      const ol=$(id); ol.replaceChildren();
+      if(!liste.length){ ol.append(el("li","yok",bosYazi)); return; }
+      liste.forEach((s,i)=>{
+        const li=el("li", i<3?"ilk3":null);
+        li.append(el("span","no", madalyali && i<3 ? madalya[i] : String(i+1)), el("span","ad",s.ad), el("span","puan",puanYaz(s)), el("span","ne",neYaz(s)));
+        ol.append(li);
+      });
+    }
+    const onur = hepsi.filter(s=>s.odendi+s.ikram>0)
+      .sort((a,b)=>(b.odendi+b.ikram)-(a.odendi+a.ikram) || a.acik-b.acik || a.ad.localeCompare(b.ad,"tr"));
+    tabloCiz("#onur", onur,
+      s=>fmt(s.odendi+s.ikram)+" ✓",
+      s=>s.odenenler.join(" · ") + (s.acik ? "  ·  ama "+s.acik+" açık dosyası var" : ""),
+      "Henüz ödeyen yok. Utanç verici.", true);
+    const kara = hepsi.filter(s=>s.acik>0)
+      .sort((a,b)=>b.acik-a.acik || a.odendi-b.odendi || a.ad.localeCompare(b.ad,"tr"));
+    tabloCiz("#kara", kara,
+      s=>s.acik+" açık",
+      s=>s.borclar.join(" · "),
+      "Kara liste boş. Herkes borcunu ödedi.", false);
+
+    const kap = $("#dosyalar"); kap.replaceChildren();
+    const gorunen = kayitlar.filter(eslesir);
+    if(!gorunen.length){
+      const b=el("div","bos"); b.append(el("b",null, kayitlar.length ? "Bu filtrede dosya yok" : "Defter boş"),
+        document.createTextNode(kayitlar.length ? "Başka bir filtre seçin ya da aramayı temizleyin." : "Sağdaki formdan ilk dosyayı açın."));
+      kap.append(b); return;
+    }
+    gorunen.forEach(k=>{
+      const d=el("article","dosya tur-"+(k.tur||"ceza")); if(k.id===sonDamga) d.classList.add("yeni-damga");
+      const dno=el("div","dno"); dno.append(el("span",null,"DOSYA NO "+(k.dosyaNo||"—")), el("span",null,k.tur==="borcum"?"BORÇLU: BEN":""));
+      d.append(dno, el("h3","kisi",k.kisi||"İsimsiz"));
+      if(k.tur==="beklemede"){ d.append(el("p","metin","Dosya hazırlanıyor. Henüz bir kabahat işlenmedi, gözetim altında.")); }
+      else{
+        d.append(el("div","etiket","KABAHAT"), el("p","metin",k.kabahat||"Belirtilmemiş"));
+        d.append(el("div","etiket", k.tur==="borcum"?"ISMARLANACAK":k.tur==="ikram"?"İKRAM":"CEZA"), el("p","ceza",k.ceza||"—"));
+      }
+      if(k.not) d.append(el("p","not","Not: "+k.not));
+      const dg=damgaBilgi(k); d.append(el("div","damga "+dg.cls,dg.txt));
+
+      const is=el("div","islem");
+      if(k.tur==="ceza"||k.tur==="borcum"){
+        const sira = k.tur==="ceza" ? ["acik","kismi","tahsil"] : ["acik","tahsil"];
+        const sonraki = sira[(sira.indexOf(k.durum||"acik")+1)%sira.length];
+        const etiket = {acik:"Yeniden aç",kismi:"Kısmen tahsil",tahsil: k.tur==="borcum"?"Ödedim":"Tahsil et"}[sonraki];
+        const btn=el("button",null,etiket); btn.type="button";
+        btn.addEventListener("click",()=>{ k.durum=sonraki; sonDamga=k.id; kaydet(); render(); });
+        is.append(btn);
+      }
+      const sil=el("button","sil", silOnay===k.id ? "Emin misin? Sil" : "Sil"); sil.type="button";
+      sil.addEventListener("click",()=>{
+        if(silOnay===k.id){ kayitlar=kayitlar.filter(x=>x.id!==k.id); silOnay=null; kaydet(); }
+        else silOnay=k.id;
+        render();
+      });
+      is.append(sil); d.append(is);
+      kap.append(d);
+    });
+    setTimeout(()=>{ sonDamga=null; },600);
+  }
+
+  document.querySelectorAll(".filtre").forEach(b=>b.addEventListener("click",()=>{
+    filtre=b.dataset.f; document.querySelectorAll(".filtre").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); render();
+  }));
+  $("#ara").addEventListener("input",e=>{ aranan=e.target.value.trim().toLocaleLowerCase("tr"); render(); });
+
+  $("#yeni").addEventListener("submit",e=>{
+    e.preventDefault();
+    const n = kayitlar.reduce((m,k)=>Math.max(m,k.sira||0),0)+1;
+    const kisi=$("#f-kisi").value.trim();
+    const k={ id:"d"+Date.now(), sira:n, dosyaNo:"2026/"+String(n).padStart(3,"0"), kisi, kisiler:[kisi],
+      kabahat:$("#f-kabahat").value.trim(), ceza:$("#f-ceza").value.trim(), tur:$("#f-tur").value, durum:"acik", not:"" };
+    kayitlar.push(k); sonDamga=k.id; kaydet(); e.target.reset();
+    $("#f-msg").textContent="Dosya "+k.dosyaNo+" açıldı ve mühürlendi.";
+    render();
+  });
+
+  $("#disa").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(kayitlar,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="kahve-icra-"+new Date().toISOString().slice(0,10)+".json"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    $("#a-msg").textContent="Yedek indirildi.";
+  });
+  $("#ice").addEventListener("click",()=>$("#dosya-sec").click());
+  $("#dosya-sec").addEventListener("change",async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    try{ const v=JSON.parse(await f.text()); if(!Array.isArray(v)) throw 0; kayitlar=v; kaydet(); render(); $("#a-msg").textContent=v.length+" dosya içe aktarıldı."; }
+    catch(err){ $("#a-msg").textContent="Dosya okunamadı. Dışa aktarılmış bir JSON seçin."; }
+    e.target.value="";
+  });
+  let sifirOnay=false;
+  $("#sifirla").addEventListener("click",e=>{
+    if(!sifirOnay){ sifirOnay=true; e.target.textContent="Emin misin? Tıkla"; $("#a-msg").textContent="Bu tarayıcıdaki tüm değişiklikler silinir."; return; }
+    try{ localStorage.removeItem(ANAHTAR); }catch(err){}
+    kayitlar=JSON.parse(JSON.stringify(ILK_KAYITLAR)); sifirOnay=false; e.target.textContent="İlk hâline dön";
+    $("#a-msg").textContent="Defter ilk hâline döndü."; render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
