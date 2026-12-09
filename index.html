@@ -177,8 +177,8 @@ footer{margin-top:32px;font-family:var(--f-type);font-size:12px;color:var(--mute
 
     <aside>
       <section class="kutu" id="giris-kutu">
-        <h2>Müdür Girişi 🔒</h2>
-        <p class="ac" id="giris-ac">Dosya açmak ve tahsilat işlemek yalnızca icra müdürüne açık.</p>
+        <h2>Enes Bey Girişi 🔒</h2>
+        <p class="ac" id="giris-ac">Dosya açmak ve tahsilat işlemek yalnızca Enes Bey'e açık.</p>
         <form class="form" id="giris">
           <label>Şifre<input type="password" id="g-sifre" autocomplete="current-password" required></label>
           <button type="submit">Giriş yap</button>
@@ -359,7 +359,7 @@ const SIFRELI_ANAHTAR = {"salt":"H1d7xHl4CxT41N1STSexSA==","iv":"r9Lo73T35E6Kesl
     const gorunen = kayitlar.filter(eslesir);
     if(!gorunen.length){
       kap.append(bosKutu(kayitlar.length ? "Bu filtrede dosya yok" : "Defter boş",
-        kayitlar.length ? "Başka bir filtre seçin ya da aramayı temizleyin." : "İcra müdürü ilk dosyaları açınca burada görünecek."));
+        kayitlar.length ? "Başka bir filtre seçin ya da aramayı temizleyin." : "Enes Bey ilk dosyaları açınca burada görünecek."));
       return;
     }
     gorunen.forEach(k=>{
@@ -410,7 +410,7 @@ const SIFRELI_ANAHTAR = {"salt":"H1d7xHl4CxT41N1STSexSA==","iv":"r9Lo73T35E6Kesl
     $("#cikis-satir").hidden = !m;
     $("#yeni-kutu").hidden = !m;
     $("#arsiv-kutu").hidden = !m;
-    $("#giris-ac").textContent = m ? "Hoş geldiniz Müdür Bey. Dosyalar emrinizde." : "Dosya açmak ve tahsilat işlemek yalnızca icra müdürüne açık.";
+    $("#giris-ac").textContent = m ? "Hoş geldiniz Enes Bey. Dosyalar emrinizde." : "Dosya açmak ve tahsilat işlemek yalnızca Enes Bey'e açık.";
     render();
   }
 
